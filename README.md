@@ -492,3 +492,10 @@ Model: `qwen2.5:3b`, 40-question gold set, CPU-only laptop, one run.
 - Latency per answer: median **45 s**, 95th percentile **72 s**.
 
 Per-question results are in `eval/RESULTS.md`.
+
+## Answer paths
+
+- Some questions are answered by the built-in `small-brain` matcher, without the language model. In testing, these took about 1 to 3 seconds.
+- All other questions go to the local language model (`qwen2.5:3b`). In evaluation run #15 the median was about 45 s and the 95th percentile about 72 s, on a CPU-only laptop.
+- Refusals on either path show the closest provisions for orientation only.
+- These latency figures are from run #15. They will be updated after a full evaluation of this build.
