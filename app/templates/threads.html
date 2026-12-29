@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Research threads{% endblock %}
+
+{% block content %}
+<section class="frost">
+  <p class="eyebrow">Matters</p>
+  <h1>Research threads</h1>
+  <p class="lede">
+    A thread keeps the questions, stored answers, citations and pinned provisions
+    for one matter. Threads are private to your account.
+  </p>
+</section>
+
+{% if form_error %}
+<div class="notice error" role="alert">{{ form_error }}</div>
+{% endif %}
+
+<form class="ask" method="post" action="/threads/create">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="field">
+    <label for="title">New thread title</label>
+    <input id="title" name="title" type="text" required>
+  </div>
+  <div class="field">
+    <label for="reference">Client or matter reference (optional)</label>
+    <input id="reference" name="reference" type="text">
+  </div>
+  <button type="submit">Create thread</button>
+</form>
+
+<h2>Your threads</h2>
+{% for thread in threads %}
+<article class="thread-card">
+  <h2><a href="/threads/{{ thread.id }}">{{ thread.title }}</a></h2>
+  <p class="small">
+    {% if thread.reference %}{{ thread.reference }} · {% endif %}
+    {{ thread.answer_count }} saved answer{% if thread.answer_count != 1 %}s{% endif %}
+    · {{ thread.pin_count }} pin{% if thread.pin_count != 1 %}s{% endif %}
+    · updated {{ thread.updated_at }}
+  </p>
+  <form class="rename-form" method="post" action="/threads/{{ thread.id }}/rename">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="field">
+      <label for="title-{{ thread.id }}">Rename</label>
+      <input id="title-{{ thread.id }}" name="title" type="text" value="{{ thread.title }}" required>
+    </div>
+    <div class="field">
+      <label for="reference-{{ thread.id }}">Reference</label>
+      <input id="reference-{{ thread.id }}" name="reference" type="text" value="{{ thread.reference or '' }}">
+    </div>
+    <button type="submit">Save</button>
+  </form>
+  <p class="small">
+    <a href="/threads/{{ thread.id }}">Open</a> ·
+    <a href="/threads/{{ thread.id }}/note">Printable note</a> ·
+    <a href="/threads/{{ thread.id }}/delete">Delete</a>
+  </p>
+</article>
+{% else %}
+<p class="notice">No threads yet. Create one above, then choose it when asking a question.</p>
+{% endfor %}
+{% endblock %}

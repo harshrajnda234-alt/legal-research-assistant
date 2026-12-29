@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Library{% endblock %}
+
+{% block content %}
+<section class="frost">
+  <p class="eyebrow">Corpus</p>
+  <h1>The library</h1>
+  <p class="lede">
+    Browse the four notified texts, or search the extracted text without the
+    language model. Every entry links to the stored section.
+  </p>
+</section>
+
+<div class="stats frost">
+  <div><strong>{{ totals.sections }}</strong> sections &amp; rules</div>
+  <div><strong>{{ totals.schedules }}</strong> schedules</div>
+  <div><strong>{{ totals.documents }}</strong> documents</div>
+</div>
+
+<section class="doc-grid">
+  {% for document in documents %}
+  <a class="doc-card" href="/library/{{ document.slug }}">
+    <h2>{{ document.title }}</h2>
+    <p>
+      {{ document.year }} · {{ document.doc_type|capitalize }}
+      · {{ document.section_count }} sections/rules
+      {% if document.schedule_count %}· {{ document.schedule_count }} schedules{% endif %}
+    </p>
+  </a>
+  {% endfor %}
+</section>
+
+<section class="search-panel">
+  <h2 style="margin-top: 0;">Search the library</h2>
+  <form method="get" action="/library">
+    <div class="search-row">
+      <div class="field grow">
+        <label for="q">Query</label>
+        <input id="q" name="q" type="search" value="{{ query }}">
+      </div>
+      <div class="field">
+        <label for="mode">Mode</label>
+        <select id="mode" name="mode">
+          <option value="text" {% if mode == "text" %}selected{% endif %}>Exact text (FTS5 keyword)</option>
+          <option value="lookup" {% if mode == "lookup" %}selected{% endif %}>Section number or heading</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="doc">Document</label>
+        <select id="doc" name="doc">
+          <option value="">All documents</option>
+          {% for document in documents %}
+          <option value="{{ document.slug }}" {% if selected_doc == document.slug %}selected{% endif %}>{{ document.short_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <button type="submit">Search</button>
+      </div>
+    </div>
+  </form>
+  {% if query %}
+  <p class="search-meta">
+    {{ results|length }} result{% if results|length != 1 %}s{% endif %}
+    for <strong>{{ query }}</strong>
+    in {% if selected_doc %}{{ selected_doc }}{% else %}all documents{% endif %}.
+  </p>
+  {% endif %}
+</section>
+
+{% if query %}
+  {% if results %}
+  <div class="search-results">
+    {% for result in results %}
+    <article class="search-result">
+      <a class="provision-label" href="/section/{{ result.id }}">{{ result.label }}</a>
+      <div class="heading"><a href="/section/{{ result.id }}">{{ result.heading or result.number }}</a></div>
+      <div class="snippet">{{ result.snippet }}</div>
+      {% if threads %}
+      <details class="pin-details">
+        <summary>Pin to a thread</summary>
+        <form method="post" action="/pin">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="section_id" value="{{ result.id }}">
+          <input type="hidden" name="return_to"
+            value="/library?q={{ query|urlencode }}&mode={{ mode }}&doc={{ selected_doc }}">
+          <div class="field">
+            <select name="thread_id" required aria-label="Thread">
+              {% for thread in threads %}
+              <option value="{{ thread.id }}">{{ thread.title }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <input name="note" type="text" aria-label="Pin note">
+          </div>
+          <button type="submit">Pin</button>
+        </form>
+      </details>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="notice">No provision matched that query. Try another word, or browse the document tree.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

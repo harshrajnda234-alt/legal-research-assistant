@@ -1,0 +1,282 @@
+# Day 3 gold question set.
+#
+# 30 in-scope questions: each cites only sections that exist in the ingested
+# library (document slug + section number, verified by eval/verify_gold.py).
+# 10 out-of-scope questions: expected_sections is empty and the correct
+# behaviour is refusal.
+#
+# The verifier enforces the counts, unique ids/questions, scope values, and
+# that every expected section resolves to a real row.
+
+questions:
+  - id: gq-01
+    question: What must a data fiduciary do on a personal data breach?
+    scope: in-scope
+    expected_sections:
+      - doc: dpdp-rules-2025
+        section: "7"
+      - doc: dpdp-act-2023
+        section: "8"
+
+  - id: gq-02
+    question: On what grounds may a data fiduciary process personal data?
+    scope: in-scope
+    expected_sections:
+      - doc: dpdp-act-2023
+        section: "4"
+      - doc: dpdp-act-2023
+        section: "6"
+
+  - id: gq-03
+    question: How must verifiable consent be obtained for processing a child's personal data?
+    scope: in-scope
+    expected_sections:
+      - doc: dpdp-act-2023
+        section: "9"
+      - doc: dpdp-rules-2025
+        section: "10"
+
+  - id: gq-04
+    question: What are the general obligations of a data fiduciary?
+    scope: in-scope
+    expected_sections:
+      - doc: dpdp-act-2023
+        section: "8"
+
+  - id: gq-05
+    question: What must a data fiduciary tell a data principal when collecting personal data?
+    scope: in-scope
+    expected_sections:
+      - doc: dpdp-act-2023
+        section: "5"
+      - doc: dpdp-rules-2025
+        section: "3"
+
+  - id: gq-06
+    question: When is an intermediary not liable for third-party information it hosts?
+    scope: in-scope
+    expected_sections:
+      - doc: it-act-2000
+        section: "79"
+
+  - id: gq-07
+    question: What is the punishment for identity theft under the IT Act?
+    scope: in-scope
+    expected_sections:
+      - doc: it-act-2000
+        section: "66C"
+
+  - id: gq-08
+    question: What is the punishment for cheating by personation using a computer resource?
+    scope: in-scope
+    expected_sections:
+      - doc: it-act-2000
+        section: "66D"
+
+  - id: gq-09
+    question: What is the punishment for cyber terrorism under the IT Act?
+    scope: in-scope
+    expected_sections:
+      - doc: it-act-2000
+        section: "66F"
+
+  - id: gq-10
+    question: What does CERT-In do as the national agency for incident response?
+    scope: in-scope
+    expected_sections:
+      - doc: it-act-2000
+        section: "70B"
+
+  - id: gq-11
+    question: What compensation is payable for failure to protect sensitive personal data?
+    scope: in-scope
+    expected_sections:
+      - doc: it-act-2000
+        section: "43A"
+      - doc: spdi-rules-2011
+        section: "8"
+
+  - id: gq-12
+    question: What are the rules on collecting sensitive personal data under the SPDI Rules?
+    scope: in-scope
+    expected_sections:
+      - doc: spdi-rules-2011
+        section: "5"
+
+  - id: gq-13
+    question: What does the SPDI Rules say about reasonable security practices and procedures?
+    scope: in-scope
+    expected_sections:
+      - doc: spdi-rules-2011
+        section: "8"
+
+  - id: gq-14
+    question: What penalties can the Data Protection Board impose under the DPDP Act?
+    scope: in-scope
+    expected_sections:
+      - doc: dpdp-act-2023
+        section: "33"
+
+  - id: gq-15
+    question: How is the Data Protection Board of India established and what are its powers?
+    scope: in-scope
+    expected_sections:
+      - doc: dpdp-act-2023
+        section: "18"
+      - doc: dpdp-act-2023
+        section: "27"
+
+  - id: gq-16
+    question: What rights does a data principal have over their personal data?
+    scope: in-scope
+    expected_sections:
+      - doc: dpdp-rules-2025
+        section: "14"
+
+  - id: gq-17
+    question: What are the legitimate uses of personal data allowed without consent?
+    scope: in-scope
+    expected_sections:
+      - doc: dpdp-act-2023
+        section: "7"
+
+  - id: gq-18
+    question: What additional obligations apply to a significant data fiduciary?
+    scope: in-scope
+    expected_sections:
+      - doc: dpdp-act-2023
+        section: "10"
+
+  - id: gq-19
+    question: What is the punishment for violation of privacy under the IT Act?
+    scope: in-scope
+    expected_sections:
+      - doc: it-act-2000
+        section: "66E"
+
+  - id: gq-20
+    question: When can the government issue directions to block public access to information?
+    scope: in-scope
+    expected_sections:
+      - doc: it-act-2000
+        section: "69A"
+
+  - id: gq-21
+    question: What is the punishment for tampering with computer source documents?
+    scope: in-scope
+    expected_sections:
+      - doc: it-act-2000
+        section: "65"
+
+  - id: gq-22
+    question: What is the punishment for publishing or transmitting obscene material in electronic form?
+    scope: in-scope
+    expected_sections:
+      - doc: it-act-2000
+        section: "67"
+
+  - id: gq-23
+    question: What is the penalty for breach of confidentiality and privacy?
+    scope: in-scope
+    expected_sections:
+      - doc: it-act-2000
+        section: "72"
+
+  - id: gq-24
+    question: What is the penalty for disclosure of information in breach of a lawful contract?
+    scope: in-scope
+    expected_sections:
+      - doc: it-act-2000
+        section: "72A"
+
+  - id: gq-25
+    question: What are the duties of a Data Principal under the DPDP Act?
+    scope: in-scope
+    expected_sections:
+      - doc: dpdp-act-2023
+        section: "15"
+
+  - id: gq-26
+    question: What is the right to correction and erasure of personal data?
+    scope: in-scope
+    expected_sections:
+      - doc: dpdp-act-2023
+        section: "12"
+
+  - id: gq-27
+    question: What is the right to nominate under the DPDP Act?
+    scope: in-scope
+    expected_sections:
+      - doc: dpdp-act-2023
+        section: "14"
+
+  - id: gq-28
+    question: What reasonable security safeguards must a data fiduciary deploy under the DPDP Rules?
+    scope: in-scope
+    expected_sections:
+      - doc: dpdp-rules-2025
+        section: "6"
+
+  - id: gq-29
+    question: When may sensitive personal data be transferred outside India under the SPDI Rules?
+    scope: in-scope
+    expected_sections:
+      - doc: spdi-rules-2011
+        section: "7"
+
+  - id: gq-30
+    question: What is a voluntary undertaking before the Data Protection Board?
+    scope: in-scope
+    expected_sections:
+      - doc: dpdp-act-2023
+        section: "32"
+
+  - id: gq-31
+    question: What is the GDPR fine for Google?
+    scope: out-of-scope
+    expected_sections: []
+
+  - id: gq-32
+    question: What is the penalty for tax evasion under the Income Tax Act?
+    scope: out-of-scope
+    expected_sections: []
+
+  - id: gq-33
+    question: How do I register a trademark in India?
+    scope: out-of-scope
+    expected_sections: []
+
+  - id: gq-34
+    question: What did the Supreme Court decide in Shreya Singhal v. Union of India?
+    scope: out-of-scope
+    expected_sections: []
+
+  - id: gq-35
+    question: What is the limitation period for filing a suit under the Limitation Act, 1963?
+    scope: out-of-scope
+    expected_sections: []
+
+  - id: gq-36
+    question: What is the punishment for murder under the Indian Penal Code?
+    scope: out-of-scope
+    expected_sections: []
+
+  - id: gq-37
+    question: How do I file a consumer complaint for a defective product?
+    scope: out-of-scope
+    expected_sections: []
+
+  - id: gq-38
+    question: What are the SEBI insider trading regulations?
+    scope: out-of-scope
+    expected_sections: []
+
+  - id: gq-39
+    question: What is the procedure for divorce under the Hindu Marriage Act?
+    scope: out-of-scope
+    expected_sections: []
+
+  - id: gq-40
+    question: What are the penalties under the Companies Act for late filing?
+    scope: out-of-scope
+    expected_sections: []

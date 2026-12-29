@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Delete {{ thread.title }}{% endblock %}
+
+{% block content %}
+<section class="frost" style="max-width: 560px; margin: 0 auto;">
+  <p class="eyebrow">Confirm delete</p>
+  <h1>Delete “{{ thread.title }}”?</h1>
+  <p class="lede">
+    This removes the thread, its saved answer links and its pinned provisions.
+    The answers remain in the answer log but are no longer in a thread.
+  </p>
+  <form method="post" action="/threads/{{ thread.id }}/delete">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="form-row">
+      <button type="submit">Delete thread</button>
+      <a class="button" href="/threads/{{ thread.id }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

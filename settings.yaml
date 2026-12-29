@@ -1,0 +1,46 @@
+# Local defaults point at Ollama.  For a hosted OpenAI-compatible service,
+# change base_url/model and set api_key to ${OPENAI_API_KEY} (or your own
+# environment variable) — never paste a key into this file.
+
+app:
+  database: data/library.db
+  reports_dir: corpus/reports
+  host: 127.0.0.1
+  port: 8000
+  # Leave false for a private library. Set true only to allow self-service
+  # account creation from /register; otherwise create users with app.users.
+  allow_registration: false
+
+corpus:
+  registry: corpus/documents.yaml
+
+embeddings:
+  # 512-token context so a ~400-token statutory chunk is not truncated.
+  model: BAAI/bge-small-en-v1.5
+  batch_size: 32
+  chunk_tokens: 400
+  chars_per_token: 4
+
+llm:
+  base_url: http://127.0.0.1:11434/v1
+  api_key: ollama
+  model: qwen2.5:3b
+  temperature: 0
+  # First request also loads the model.  A 600-second cap keeps the page
+  # responsive: on timeout the model call raises ModelUnavailable and the user
+  # gets the standard model_error refusal instead of hanging.
+  timeout_seconds: 600
+
+retrieval:
+  top_k: 5
+  candidate_k: 30
+  rrf_k: 60
+  # Both gates must pass on the top hit before the LLM is called.  Measured
+  # against the 20-question in-scope gold set (eval/gold_questions.yaml):
+  # in-scope top hits score RRF 0.976-1.00 and cosine 0.724-0.893; out-of-scope
+  # questions score as low as RRF 0.81/cosine 0.599, though near-misses such as
+  # tax evasion (0.955/0.706) pass the gate and are refused by the model
+  # (supported=false) instead.  Neither signal alone separates cleanly, so the
+  # gate requires both.  Kept at the Day 1 values; see the README for the table.
+  min_score: 0.75
+  min_similarity: 0.70

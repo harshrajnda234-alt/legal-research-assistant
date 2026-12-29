@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+<section class="frost">
+  <p class="eyebrow">Read-only</p>
+  <h1>Settings</h1>
+  <p class="lede">
+    These values come from <code>settings.yaml</code> at startup. Change the file
+    and restart the app; this page never shows an API key.
+  </p>
+</section>
+
+<section class="frost">
+  <h2>Language model</h2>
+  <table>
+    <tbody>
+      <tr><th>Endpoint</th><td>{{ snapshot.llm.base_url }}</td></tr>
+      <tr><th>Model</th><td>{{ snapshot.llm.model }}</td></tr>
+      <tr><th>Temperature</th><td>{{ snapshot.llm.temperature }}</td></tr>
+      <tr><th>Timeout</th><td>{{ snapshot.llm.timeout_seconds }} s</td></tr>
+      <tr><th>API key</th><td>{{ snapshot.llm.api_key_source }}</td></tr>
+      <tr><th>API key source</th><td>{{ snapshot.llm.api_key_env or "—" }}</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="frost">
+  <h2>Embeddings</h2>
+  <table>
+    <tbody>
+      <tr><th>Model</th><td>{{ snapshot.embeddings.model }}</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="frost">
+  <h2>Retrieval</h2>
+  <table>
+    <tbody>
+      <tr><th>Top k</th><td>{{ snapshot.retrieval.top_k }}</td></tr>
+      <tr><th>Candidate k</th><td>{{ snapshot.retrieval.candidate_k }}</td></tr>
+      <tr><th>RRF k</th><td>{{ snapshot.retrieval.rrf_k }}</td></tr>
+      <tr><th>Minimum RRF score</th><td>{{ snapshot.retrieval.min_score }}</td></tr>
+      <tr><th>Minimum cosine similarity</th><td>{{ snapshot.retrieval.min_similarity }}</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Thresholds are fixed for evaluation and are not changed by a run.</p>
+</section>
+
+<section class="frost">
+  <h2>Application</h2>
+  <table>
+    <tbody>
+      <tr><th>Database</th><td>{{ database }}</td></tr>
+      <tr><th>Corpus registry</th><td>{{ registry }}</td></tr>
+      <tr><th>Self-service registration</th><td>{{ "enabled" if allow_registration else "disabled" }}</td></tr>
+    </tbody>
+  </table>
+  {% if not allow_registration %}
+  <p class="small">Create accounts with <code>python -m app.users create &lt;username&gt;</code>.</p>
+  {% endif %}
+</section>
+{% endblock %}

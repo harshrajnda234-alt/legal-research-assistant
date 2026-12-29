@@ -1,0 +1,83 @@
+{
+  "slug": "spdi-rules-2011",
+  "title": "The Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011",
+  "pdf": "/media/phantom/New Volume1/test/corpus/raw/SPDI_Rules_2011.pdf",
+  "pages": [
+    1,
+    5
+  ],
+  "generated_at": "2026-12-09T16:03:33+00:00",
+  "section_count": 8,
+  "schedule_count": 0,
+  "section_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+  ],
+  "schedule_numbers": [],
+  "suspicious_gaps": [],
+  "warnings": [],
+  "sections": [
+    {
+      "number": "1",
+      "kind": "section",
+      "heading": "Short title and commencement",
+      "parent": null,
+      "body_chars": 248
+    },
+    {
+      "number": "2",
+      "kind": "section",
+      "heading": "Definitions",
+      "parent": null,
+      "body_chars": 1743
+    },
+    {
+      "number": "3",
+      "kind": "section",
+      "heading": "Sensitive personal data or information",
+      "parent": null,
+      "body_chars": 936
+    },
+    {
+      "number": "4",
+      "kind": "section",
+      "heading": "Body corporate to provide policy for privacy and disclosure of information",
+      "parent": null,
+      "body_chars": 940
+    },
+    {
+      "number": "5",
+      "kind": "section",
+      "heading": "Collection of information",
+      "parent": null,
+      "body_chars": 3407
+    },
+    {
+      "number": "6",
+      "kind": "section",
+      "heading": "Disclosure of information",
+      "parent": null,
+      "body_chars": 1596
+    },
+    {
+      "number": "7",
+      "kind": "section",
+      "heading": "Transfer of information",
+      "parent": null,
+      "body_chars": 560
+    },
+    {
+      "number": "8",
+      "kind": "section",
+      "heading": "Reasonable Security Practices and Procedures",
+      "parent": null,
+      "body_chars": 2070
+    }
+  ]
+}

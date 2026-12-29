@@ -1,0 +1,280 @@
+{% extends "base.html" %}
+{% block title %}Evaluation{% endblock %}
+
+{% macro number(value, digits=3) -%}
+{% if value is none %}—{% else %}{{ ("%." ~ digits ~ "f")|format(value) }}{% endif %}
+{%- endmacro %}
+
+{% macro percent(value) -%}
+{% if value is none %}—{% else %}{{ ("%.2f"|format(value * 100)) }}%{% endif %}
+{%- endmacro %}
+
+{% macro metrics_table(m) %}
+<table>
+  <thead><tr><th>Metric</th><th>Value</th><th>Definition</th></tr></thead>
+  <tbody>
+    <tr><td>Citation accuracy (any)</td><td>{{ percent(m.citation_accuracy_any) }}</td><td>Answered in-scope questions where at least one expected section is cited ÷ answered in-scope questions.</td></tr>
+    <tr><td>Citation accuracy (all)</td><td>{{ percent(m.citation_accuracy_all) }}</td><td>Answered in-scope questions where every expected section is cited ÷ answered in-scope questions.</td></tr>
+    <tr><td>Citation precision</td><td>{{ percent(m.citation_precision) }}</td><td>Cited sections that are expected ÷ all cited sections.</td></tr>
+    <tr><td>Refusal rate (out-of-scope)</td><td>{{ percent(m.refusal_rate_out) }}</td><td>Out-of-scope questions correctly refused ÷ {{ m.out_of_scope }}.</td></tr>
+    <tr><td>Wrongly refused in-scope</td><td>{{ m.wrongly_refused_in }}</td><td>In-scope questions the pipeline refused.</td></tr>
+    <tr><td>Wrongly answered out-of-scope</td><td>{{ m.wrongly_answered_out }}</td><td>Out-of-scope questions the pipeline answered.</td></tr>
+    <tr><td>Model errors</td><td>{{ m.model_errors }}</td><td>Questions that ended with reason code model_error.</td></tr>
+    <tr><td>Median latency</td><td>{{ number(m.median_latency_ms, 0) }} ms</td><td>Median end-to-end latency over questions in this run.</td></tr>
+    <tr><td>95th percentile latency</td><td>{{ number(m.p95_latency_ms, 0) }} ms</td><td>95th percentile end-to-end latency over questions in this run.</td></tr>
+  </tbody>
+</table>
+<p class="small">
+  Release target: citation accuracy (any) ≥ 80% —
+  {% if m.citation_accuracy_any is none %}not available (no answered in-scope question)
+  {% elif m.citation_accuracy_any >= 0.8 %}<strong>PASS</strong>
+  {% else %}<strong>FAIL</strong>{% endif %}.
+</p>
+{% endmacro %}
+
+{% block content %}
+<section class="frost">
+  <p class="eyebrow">Gold set</p>
+  <h1>Evaluation</h1>
+  <p class="lede">
+    Measure retrieval and the full answer pipeline against the fixed
+    {{ gold_count }}-question gold set: {{ in_scope_count }} in-scope and
+    {{ out_scope_count }} out-of-scope. The thresholds and questions are not
+    changed by a run.
+  </p>
+  {% if gold_error %}<div class="notice error" role="alert">{{ gold_error }}</div>{% endif %}
+  {% if model_error %}<div class="notice error" role="alert">{{ model_error }}</div>{% endif %}
+  <div class="stats">
+    <div><strong>{{ gold_count }}</strong> questions</div>
+    <div><strong>{{ in_scope_count }}</strong> in-scope</div>
+    <div><strong>{{ out_scope_count }}</strong> out-of-scope</div>
+    <div><strong>{{ runs|length }}</strong> stored run{% if runs|length != 1 %}s{% endif %}</div>
+  </div>
+</section>
+
+{% if job and job.status == "running" %}
+<section class="frost" id="evaluation-progress" data-job="{{ job.id }}">
+  <h2>Full pipeline running</h2>
+  <p class="small" id="evaluation-status">Question {{ job.completed + 1 if job.completed < job.total else job.total }} of {{ job.total }}
+    · <span id="evaluation-elapsed">{{ job.elapsed_seconds }}</span>s elapsed</p>
+  <progress id="evaluation-bar" max="{{ job.total }}" value="{{ job.completed }}" style="width: 100%;"></progress>
+  <p class="small" id="evaluation-current">{{ job.current_question }}</p>
+  <form method="post" action="/evaluation/{{ job.id }}/cancel">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button type="submit">Cancel run</button>
+  </form>
+  <p class="small">Cancellation takes effect after the model call already in progress.</p>
+</section>
+<script>
+(function () {
+  var panel = document.getElementById('evaluation-progress');
+  if (!panel) return;
+  var job = panel.dataset.job;
+  var status = document.getElementById('evaluation-status');
+  var bar = document.getElementById('evaluation-bar');
+  var elapsed = document.getElementById('evaluation-elapsed');
+  var current = document.getElementById('evaluation-current');
+
+  function poll() {
+    fetch('/evaluation/progress/' + encodeURIComponent(job), {
+      headers: { 'Accept': 'application/json' }
+    }).then(function (response) {
+      if (!response.ok) throw new Error('progress request failed');
+      return response.json();
+    }).then(function (data) {
+      bar.value = Math.min(data.completed, data.total);
+      elapsed.textContent = Math.round(data.elapsed_seconds);
+      var shown = data.status === 'running'
+        ? Math.min(data.completed + 1, data.total)
+        : data.completed;
+      status.textContent = 'Question ' + shown + ' of ' + data.total +
+        ' · ' + Math.round(data.elapsed_seconds) + 's elapsed';
+      current.textContent = data.current_question || '';
+      if (data.status !== 'running') {
+        if (data.run_id) {
+          window.location.href = '/evaluation?run=' + data.run_id;
+        } else {
+          window.location.reload();
+        }
+        return;
+      }
+      window.setTimeout(poll, 1000);
+    }).catch(function () {
+      window.setTimeout(poll, 2000);
+    });
+  }
+  window.setTimeout(poll, 500);
+}());
+</script>
+{% elif job %}
+<section class="frost">
+  <h2>Run finished: {{ job.status }}</h2>
+  {% if job.error %}<p class="notice error">{{ job.error }}</p>{% endif %}
+  {% if job.run_id %}<p><a href="/evaluation?run={{ job.run_id }}">Open the stored results</a></p>{% endif %}
+</section>
+{% endif %}
+
+<section class="frost">
+  <h2>Run an evaluation</h2>
+  <div class="form-row">
+    <form method="post" action="/evaluation/start">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="mode" value="retrieval">
+      <button type="submit">Run retrieval only</button>
+    </form>
+    <form method="post" action="/evaluation/start">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="mode" value="full">
+      <button type="submit">Run full pipeline</button>
+    </form>
+  </div>
+  <p class="small">
+    Retrieval only is fast and calls no language model: BM25, vector and hybrid
+    recall@3, recall@5 and MRR on the 30 in-scope questions.
+  </p>
+  <p class="small">
+    Full pipeline answers all 40 questions with the configured model in the
+    background. It checks the endpoint first; the page stays usable and the run
+    can be cancelled.
+  </p>
+</section>
+
+{% if shipped %}
+<section class="frost">
+  <p class="eyebrow">Release evaluation</p>
+  <h2>Shipped full-pipeline result</h2>
+  {% set sr = shipped.get("run", {}) %}
+  <p class="small">
+    Read from <code>eval/results.json</code> · run #{{ sr.get("id", "—") }} ·
+    {{ sr.get("created_at", "—") }} · model {{ sr.get("model") or "—" }} ·
+    completed {{ sr.get("completed", "—") }} of {{ sr.get("total", "—") }} questions
+  </p>
+  {{ metrics_table(shipped.metrics) }}
+  <p class="small">
+    The full per-question table and reproduction commands are in
+    <code>eval/RESULTS.md</code>. This shipped result is read-only; runs started
+    here are stored in the local database.
+  </p>
+</section>
+{% endif %}
+
+{% if selected %}
+<section class="frost">
+  <p class="eyebrow">Stored run #{{ selected.id }}</p>
+  <h2>{{ "Full pipeline" if selected.mode == "full" else "Retrieval only" }}
+    · {{ selected.created_at }} · {{ selected.status }}</h2>
+  <p class="small">
+    Model: {{ selected.model or "—" }} · completed {{ selected.completed }} of
+    {{ selected.total }} questions
+  </p>
+
+  {% if selected.mode == "full" %}
+  {{ metrics_table(selected.metrics) }}
+  {% else %}
+  {% set m = selected.metrics %}
+  <table>
+    <thead><tr><th>Retriever</th><th>recall@3</th><th>recall@5</th><th>MRR</th><th>All expected in top 5</th></tr></thead>
+    <tbody>
+      {% for name in ["bm25", "vector", "hybrid"] %}
+      {% set row = m.by_retriever[name] %}
+      <tr>
+        <td>{{ name }}</td>
+        <td>{{ number(row["recall@3"]) }}</td>
+        <td>{{ number(row["recall@5"]) }}</td>
+        <td>{{ number(row.mrr) }}</td>
+        <td>{{ number(row["full@5"]) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="small">
+    recall@k: expected sections found in the top k ÷ expected sections;
+    MRR: mean reciprocal rank of the first expected section;
+    all expected in top 5: questions whose full expected set is in the top 5.
+  </p>
+  {% endif %}
+</section>
+
+{% if selected.mode == "full" %}
+<section class="frost">
+  <h2>Per-question results</h2>
+  <p class="small">
+    <a href="/evaluation?run={{ selected.id }}">All questions</a> ·
+    <a href="/evaluation?run={{ selected.id }}&amp;failures=1">Failures only</a>
+    {% if failures_only %}· showing failures only{% endif %}
+  </p>
+  <div style="overflow-x: auto;">
+    <table>
+      <thead>
+        <tr><th>Question</th><th>Expected</th><th>Cited</th><th>Outcome</th><th>Correct</th><th>Latency</th><th>Answer</th></tr>
+      </thead>
+      <tbody>
+        {% for result in results %}
+        <tr>
+          <td>{{ result.question }}</td>
+          <td>{% for item in result.expected %}{{ item.doc }} {{ item.section }}{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</td>
+          <td>{% for item in result.cited %}{% if item.section_id %}<a href="/section/{{ item.section_id }}">{{ item.label }}</a>{% else %}{{ item.label }}{% endif %}{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</td>
+          <td>{{ "Answered" if result.supported else "Refused" }}{% if not result.supported and result.refusal_code %} · {{ result.refusal_code }}{% endif %}</td>
+          <td>{{ "Yes" if result.correct else "No" }}</td>
+          <td>{% if result.latency_ms is not none %}{{ result.latency_ms }} ms{% else %}—{% endif %}</td>
+          <td>{% if result.answer_id %}<a href="/answers/{{ result.answer_id }}">Stored answer #{{ result.answer_id }}</a>{% else %}—{% endif %}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7">No rows to show.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endif %}
+
+{% if comparison %}
+<section class="frost">
+  <h2>Latest run compared with the previous {{ latest.mode }} run</h2>
+  <table>
+    <thead><tr><th>Metric</th><th>Previous</th><th>Latest</th><th>Change</th></tr></thead>
+    <tbody>
+      {% for row in comparison %}
+      <tr>
+        <td>{{ row.name }}</td>
+        <td>{% if row.previous is none %}—{% else %}{{ row.previous }}{% endif %}</td>
+        <td>{% if row.latest is none %}—{% else %}{{ row.latest }}{% endif %}</td>
+        <td>{% if row.delta is none %}—{% elif row.delta > 0 %}+{{ row.delta }}{% else %}{{ row.delta }}{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+<section class="frost">
+  <h2>Run history</h2>
+  {% if runs %}
+  <table>
+    <thead><tr><th>Run</th><th>Time</th><th>Mode</th><th>Model</th><th>Status</th><th>Questions</th><th>Headline</th></tr></thead>
+    <tbody>
+      {% for run in runs %}
+      <tr>
+        <td><a href="/evaluation?run={{ run.id }}">#{{ run.id }}</a></td>
+        <td>{{ run.created_at }}</td>
+        <td>{{ run.mode }}</td>
+        <td>{{ run.model or "—" }}</td>
+        <td>{{ run.status }}</td>
+        <td>{{ run.completed }}/{{ run.total }}</td>
+        <td>
+          {% if run.mode == "full" %}
+            citation all {{ percent(run.metrics.citation_accuracy_all) }} · refusal out {{ percent(run.metrics.refusal_rate_out) }}
+          {% else %}
+            hybrid recall@5 {{ number(run.metrics.by_retriever.hybrid["recall@5"]) }}
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="notice">No evaluation runs yet. Start with retrieval only; it does not need the model.</p>
+  {% endif %}
+</section>
+{% endblock %}

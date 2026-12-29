@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Stored answer #{{ answer.id }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb frost"><a href="/evaluation">Evaluation</a> / Stored answer #{{ answer.id }}</nav>
+
+<section class="frost">
+  <p class="eyebrow">Stored answer</p>
+  <h1>{{ answer.question }}</h1>
+  <p class="small">
+    {{ answer.created_at }} · {{ answer.latency_ms or "—" }} ms
+    {% if answer.model %}· {{ answer.model }}{% endif %}
+  </p>
+  {% if answer.supported %}
+  <span class="badge">Grounded answer</span>
+  <div class="answer-text" style="margin-top: 1rem;">{{ answer.answer|legal_paragraphs }}</div>
+  {% else %}
+  <span class="badge muted">Refused{% if answer.refusal_reason %} · {{ answer.refusal_reason }}{% endif %}</span>
+  <p class="refusal">{{ refusal_message }}</p>
+  {% if answer.refusal_reason %}<p class="small">{{ answer.refusal_reason }}</p>{% endif %}
+  {% endif %}
+</section>
+
+{% if answer.citations %}
+<section class="frost">
+  <h2>Cited sections</h2>
+  <div class="sources">
+    {% for citation in answer.citations %}
+    <a class="provision" href="/section/{{ citation.section_id }}">
+      <span class="provision-label">{{ citation.label }}</span>
+      <span class="provision-title">{{ citation.heading or citation.number }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if answer.retrieved %}
+<section class="frost">
+  <h2>Retrieval detail</h2>
+  <table>
+    <thead><tr><th>Provision</th><th>RRF score</th><th>Cosine</th></tr></thead>
+    <tbody>
+      {% for hit in answer.retrieved %}
+      <tr>
+        <td><a href="/section/{{ hit.section_id }}">{{ hit.label }}</a></td>
+        <td>{{ "%.3f"|format(hit.score) }}</td>
+        <td>{{ "%.3f"|format(hit.similarity) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+{% endblock %}

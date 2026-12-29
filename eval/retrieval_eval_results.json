@@ -1,0 +1,137 @@
+[
+  {
+    "variant": "a",
+    "retriever": "bm25",
+    "recall@3": 0.6667,
+    "mrr": 0.6444,
+    "full@3": 0.6333,
+    "recall@5": 0.75,
+    "full@5": 0.7
+  },
+  {
+    "variant": "a",
+    "retriever": "vector",
+    "recall@3": 0.8,
+    "mrr": 0.731,
+    "full@3": 0.7667,
+    "recall@5": 0.8667,
+    "full@5": 0.8333
+  },
+  {
+    "variant": "a",
+    "retriever": "hybrid",
+    "recall@3": 0.7333,
+    "mrr": 0.7153,
+    "full@3": 0.7,
+    "recall@5": 0.8,
+    "full@5": 0.7667
+  },
+  {
+    "variant": "b",
+    "retriever": "bm25",
+    "recall@3": 0.85,
+    "mrr": 0.8456,
+    "full@3": 0.8,
+    "recall@5": 0.9333,
+    "full@5": 0.8667
+  },
+  {
+    "variant": "b",
+    "retriever": "vector",
+    "recall@3": 0.8833,
+    "mrr": 0.9257,
+    "full@3": 0.8333,
+    "recall@5": 0.9333,
+    "full@5": 0.9
+  },
+  {
+    "variant": "b",
+    "retriever": "hybrid",
+    "recall@3": 0.9333,
+    "mrr": 0.8833,
+    "full@3": 0.9,
+    "recall@5": 0.95,
+    "full@5": 0.9333
+  },
+  {
+    "variant": "c_250",
+    "retriever": "bm25",
+    "recall@3": 0.8833,
+    "mrr": 0.9114,
+    "full@3": 0.8333,
+    "recall@5": 0.9167,
+    "full@5": 0.8667
+  },
+  {
+    "variant": "c_250",
+    "retriever": "vector",
+    "recall@3": 0.9333,
+    "mrr": 0.891,
+    "full@3": 0.9,
+    "recall@5": 0.9333,
+    "full@5": 0.9
+  },
+  {
+    "variant": "c_250",
+    "retriever": "hybrid",
+    "recall@3": 0.9167,
+    "mrr": 0.8958,
+    "full@3": 0.9,
+    "recall@5": 0.9333,
+    "full@5": 0.9
+  },
+  {
+    "variant": "c_400",
+    "retriever": "bm25",
+    "recall@3": 0.9167,
+    "mrr": 0.8992,
+    "full@3": 0.8667,
+    "recall@5": 0.9167,
+    "full@5": 0.8667
+  },
+  {
+    "variant": "c_400",
+    "retriever": "vector",
+    "recall@3": 0.9,
+    "mrr": 0.8959,
+    "full@3": 0.8667,
+    "recall@5": 0.9,
+    "full@5": 0.8667
+  },
+  {
+    "variant": "c_400",
+    "retriever": "hybrid",
+    "recall@3": 0.9333,
+    "mrr": 0.8992,
+    "full@3": 0.9,
+    "recall@5": 0.9333,
+    "full@5": 0.9
+  },
+  {
+    "variant": "c_600",
+    "retriever": "bm25",
+    "recall@3": 0.9167,
+    "mrr": 0.9011,
+    "full@3": 0.8667,
+    "recall@5": 0.9333,
+    "full@5": 0.8667
+  },
+  {
+    "variant": "c_600",
+    "retriever": "vector",
+    "recall@3": 0.8833,
+    "mrr": 0.9092,
+    "full@3": 0.8333,
+    "recall@5": 0.9333,
+    "full@5": 0.9
+  },
+  {
+    "variant": "c_600",
+    "retriever": "hybrid",
+    "recall@3": 0.9333,
+    "mrr": 0.9048,
+    "full@3": 0.9,
+    "recall@5": 0.95,
+    "full@5": 0.9333
+  }
+]

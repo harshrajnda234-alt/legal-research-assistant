@@ -1,0 +1,906 @@
+{
+  "app": "IT & Data Law Library",
+  "version": "1.0.0",
+  "generated_at": "2026-12-26 05:01 UTC",
+  "run": {
+    "id": 15,
+    "created_at": "2026-12-24 11:30:08",
+    "mode": "full",
+    "model": "qwen2.5:3b",
+    "status": "completed",
+    "completed": 40,
+    "total": 40
+  },
+  "settings": {
+    "llm": {
+      "base_url": "http://127.0.0.1:11434/v1",
+      "model": "qwen2.5:3b",
+      "temperature": 0.0,
+      "timeout_seconds": 600.0,
+      "api_key_source": "configured",
+      "api_key_env": "literal in settings.yaml"
+    },
+    "embeddings": {
+      "model": "BAAI/bge-small-en-v1.5"
+    },
+    "retrieval": {
+      "top_k": 5,
+      "candidate_k": 30,
+      "rrf_k": 60,
+      "min_score": 0.75,
+      "min_similarity": 0.7
+    }
+  },
+  "target": {
+    "metric": "citation_accuracy_any",
+    "minimum": 0.8,
+    "passed": true
+  },
+  "metrics": {
+    "mode": "full",
+    "questions": 40,
+    "answered_in_scope": 17,
+    "citation_accuracy_any": 0.8824,
+    "citation_accuracy_all": 0.7647,
+    "citation_precision": 0.8824,
+    "out_of_scope": 10,
+    "correctly_refused_out": 10,
+    "refusal_rate_out": 1.0,
+    "wrongly_refused_in": 13,
+    "wrongly_answered_out": 0,
+    "model_errors": 6,
+    "median_latency_ms": 44928.0,
+    "p95_latency_ms": 72245.0
+  },
+  "questions": [
+    {
+      "question_id": "gq-01",
+      "question": "What must a data fiduciary do on a personal data breach?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "dpdp-rules-2025",
+          "section": "7",
+          "label": "dpdp-rules-2025 7"
+        },
+        {
+          "doc": "dpdp-act-2023",
+          "section": "8",
+          "label": "dpdp-act-2023 8"
+        }
+      ],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "model_error",
+      "correct": false,
+      "latency_ms": 45011,
+      "answer_id": 469,
+      "error": "model response failed citation validation: model response failed citation validation: supported answer has no substantive text"
+    },
+    {
+      "question_id": "gq-02",
+      "question": "On what grounds may a data fiduciary process personal data?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "dpdp-act-2023",
+          "section": "4",
+          "label": "dpdp-act-2023 4"
+        },
+        {
+          "doc": "dpdp-act-2023",
+          "section": "6",
+          "label": "dpdp-act-2023 6"
+        }
+      ],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "no_valid_citation",
+      "correct": false,
+      "latency_ms": 45319,
+      "answer_id": 470,
+      "error": "no valid citation remained after verification"
+    },
+    {
+      "question_id": "gq-03",
+      "question": "How must verifiable consent be obtained for processing a child's personal data?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "dpdp-act-2023",
+          "section": "9",
+          "label": "dpdp-act-2023 9"
+        },
+        {
+          "doc": "dpdp-rules-2025",
+          "section": "10",
+          "label": "dpdp-rules-2025 10"
+        }
+      ],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "model_error",
+      "correct": false,
+      "latency_ms": 69622,
+      "answer_id": 471,
+      "error": "model response failed citation validation: model response failed citation validation: supported answer has no substantive text"
+    },
+    {
+      "question_id": "gq-04",
+      "question": "What are the general obligations of a data fiduciary?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "dpdp-act-2023",
+          "section": "8",
+          "label": "dpdp-act-2023 8"
+        }
+      ],
+      "cited": [
+        {
+          "doc": "dpdp-act-2023",
+          "section": "8",
+          "label": "DPDP Act s. 8",
+          "section_id": 137
+        }
+      ],
+      "supported": true,
+      "refusal_code": null,
+      "correct": true,
+      "latency_ms": 16616,
+      "answer_id": 472,
+      "error": null
+    },
+    {
+      "question_id": "gq-05",
+      "question": "What must a data fiduciary tell a data principal when collecting personal data?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "dpdp-act-2023",
+          "section": "5",
+          "label": "dpdp-act-2023 5"
+        },
+        {
+          "doc": "dpdp-rules-2025",
+          "section": "3",
+          "label": "dpdp-rules-2025 3"
+        }
+      ],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "model_error",
+      "correct": false,
+      "latency_ms": 97733,
+      "answer_id": 473,
+      "error": "model response failed citation validation: model response failed citation validation: supported answer has no substantive text"
+    },
+    {
+      "question_id": "gq-06",
+      "question": "When is an intermediary not liable for third-party information it hosts?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "it-act-2000",
+          "section": "79",
+          "label": "it-act-2000 79"
+        }
+      ],
+      "cited": [
+        {
+          "doc": "it-act-2000",
+          "section": "79",
+          "label": "IT Act s. 79",
+          "section_id": 105
+        }
+      ],
+      "supported": true,
+      "refusal_code": null,
+      "correct": true,
+      "latency_ms": 45157,
+      "answer_id": 474,
+      "error": null
+    },
+    {
+      "question_id": "gq-07",
+      "question": "What is the punishment for identity theft under the IT Act?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "it-act-2000",
+          "section": "66C",
+          "label": "it-act-2000 66C"
+        }
+      ],
+      "cited": [
+        {
+          "doc": "it-act-2000",
+          "section": "66C",
+          "label": "IT Act s. 66C",
+          "section_id": 79
+        }
+      ],
+      "supported": true,
+      "refusal_code": null,
+      "correct": true,
+      "latency_ms": 46055,
+      "answer_id": 475,
+      "error": null
+    },
+    {
+      "question_id": "gq-08",
+      "question": "What is the punishment for cheating by personation using a computer resource?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "it-act-2000",
+          "section": "66D",
+          "label": "it-act-2000 66D"
+        }
+      ],
+      "cited": [
+        {
+          "doc": "it-act-2000",
+          "section": "66D",
+          "label": "IT Act s. 66D",
+          "section_id": 80
+        }
+      ],
+      "supported": true,
+      "refusal_code": null,
+      "correct": true,
+      "latency_ms": 48301,
+      "answer_id": 476,
+      "error": null
+    },
+    {
+      "question_id": "gq-09",
+      "question": "What is the punishment for cyber terrorism under the IT Act?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "it-act-2000",
+          "section": "66F",
+          "label": "it-act-2000 66F"
+        }
+      ],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "model_error",
+      "correct": false,
+      "latency_ms": 87012,
+      "answer_id": 477,
+      "error": "model response failed citation validation: model response failed citation validation: supported answer has no substantive text"
+    },
+    {
+      "question_id": "gq-10",
+      "question": "What does CERT-In do as the national agency for incident response?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "it-act-2000",
+          "section": "70B",
+          "label": "it-act-2000 70B"
+        }
+      ],
+      "cited": [
+        {
+          "doc": "it-act-2000",
+          "section": "70B",
+          "label": "IT Act s. 70B",
+          "section_id": 93
+        }
+      ],
+      "supported": true,
+      "refusal_code": null,
+      "correct": true,
+      "latency_ms": 44845,
+      "answer_id": 478,
+      "error": null
+    },
+    {
+      "question_id": "gq-11",
+      "question": "What compensation is payable for failure to protect sensitive personal data?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "it-act-2000",
+          "section": "43A",
+          "label": "it-act-2000 43A"
+        },
+        {
+          "doc": "spdi-rules-2011",
+          "section": "8",
+          "label": "spdi-rules-2011 8"
+        }
+      ],
+      "cited": [
+        {
+          "doc": "it-act-2000",
+          "section": "43A",
+          "label": "IT Act s. 43A",
+          "section_id": 49
+        }
+      ],
+      "supported": true,
+      "refusal_code": null,
+      "correct": false,
+      "latency_ms": 40307,
+      "answer_id": 479,
+      "error": null
+    },
+    {
+      "question_id": "gq-12",
+      "question": "What are the rules on collecting sensitive personal data under the SPDI Rules?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "spdi-rules-2011",
+          "section": "5",
+          "label": "spdi-rules-2011 5"
+        }
+      ],
+      "cited": [
+        {
+          "doc": "spdi-rules-2011",
+          "section": "5",
+          "label": "SPDI Rules r. 5",
+          "section_id": 179
+        }
+      ],
+      "supported": true,
+      "refusal_code": null,
+      "correct": true,
+      "latency_ms": 48330,
+      "answer_id": 480,
+      "error": null
+    },
+    {
+      "question_id": "gq-13",
+      "question": "What does the SPDI Rules say about reasonable security practices and procedures?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "spdi-rules-2011",
+          "section": "8",
+          "label": "spdi-rules-2011 8"
+        }
+      ],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "model_error",
+      "correct": false,
+      "latency_ms": 41133,
+      "answer_id": 481,
+      "error": "model response failed citation validation: model response failed citation validation: supported answer has no substantive text"
+    },
+    {
+      "question_id": "gq-14",
+      "question": "What penalties can the Data Protection Board impose under the DPDP Act?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "dpdp-act-2023",
+          "section": "33",
+          "label": "dpdp-act-2023 33"
+        }
+      ],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "no_valid_citation",
+      "correct": false,
+      "latency_ms": 52305,
+      "answer_id": 482,
+      "error": "no valid citation remained after verification"
+    },
+    {
+      "question_id": "gq-15",
+      "question": "How is the Data Protection Board of India established and what are its powers?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "dpdp-act-2023",
+          "section": "18",
+          "label": "dpdp-act-2023 18"
+        },
+        {
+          "doc": "dpdp-act-2023",
+          "section": "27",
+          "label": "dpdp-act-2023 27"
+        }
+      ],
+      "cited": [
+        {
+          "doc": "dpdp-act-2023",
+          "section": "18",
+          "label": "DPDP Act s. 18",
+          "section_id": 147
+        }
+      ],
+      "supported": true,
+      "refusal_code": null,
+      "correct": false,
+      "latency_ms": 51762,
+      "answer_id": 483,
+      "error": null
+    },
+    {
+      "question_id": "gq-16",
+      "question": "What rights does a data principal have over their personal data?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "dpdp-rules-2025",
+          "section": "14",
+          "label": "dpdp-rules-2025 14"
+        }
+      ],
+      "cited": [
+        {
+          "doc": "dpdp-act-2023",
+          "section": "11",
+          "label": "DPDP Act s. 11",
+          "section_id": 140
+        }
+      ],
+      "supported": true,
+      "refusal_code": null,
+      "correct": false,
+      "latency_ms": 51002,
+      "answer_id": 484,
+      "error": null
+    },
+    {
+      "question_id": "gq-17",
+      "question": "What are the legitimate uses of personal data allowed without consent?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "dpdp-act-2023",
+          "section": "7",
+          "label": "dpdp-act-2023 7"
+        }
+      ],
+      "cited": [
+        {
+          "doc": "dpdp-act-2023",
+          "section": "7",
+          "label": "DPDP Act s. 7",
+          "section_id": 136
+        }
+      ],
+      "supported": true,
+      "refusal_code": null,
+      "correct": true,
+      "latency_ms": 41062,
+      "answer_id": 485,
+      "error": null
+    },
+    {
+      "question_id": "gq-18",
+      "question": "What additional obligations apply to a significant data fiduciary?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "dpdp-act-2023",
+          "section": "10",
+          "label": "dpdp-act-2023 10"
+        }
+      ],
+      "cited": [
+        {
+          "doc": "dpdp-rules-2025",
+          "section": "13",
+          "label": "DPDP Rules r. 13",
+          "section_id": 195
+        }
+      ],
+      "supported": true,
+      "refusal_code": null,
+      "correct": false,
+      "latency_ms": 53324,
+      "answer_id": 486,
+      "error": null
+    },
+    {
+      "question_id": "gq-19",
+      "question": "What is the punishment for violation of privacy under the IT Act?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "it-act-2000",
+          "section": "66E",
+          "label": "it-act-2000 66E"
+        }
+      ],
+      "cited": [
+        {
+          "doc": "it-act-2000",
+          "section": "66E",
+          "label": "IT Act s. 66E",
+          "section_id": 81
+        }
+      ],
+      "supported": true,
+      "refusal_code": null,
+      "correct": true,
+      "latency_ms": 47628,
+      "answer_id": 487,
+      "error": null
+    },
+    {
+      "question_id": "gq-20",
+      "question": "When can the government issue directions to block public access to information?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "it-act-2000",
+          "section": "69A",
+          "label": "it-act-2000 69A"
+        }
+      ],
+      "cited": [
+        {
+          "doc": "it-act-2000",
+          "section": "69A",
+          "label": "IT Act s. 69A",
+          "section_id": 89
+        }
+      ],
+      "supported": true,
+      "refusal_code": null,
+      "correct": true,
+      "latency_ms": 51580,
+      "answer_id": 488,
+      "error": null
+    },
+    {
+      "question_id": "gq-21",
+      "question": "What is the punishment for tampering with computer source documents?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "it-act-2000",
+          "section": "65",
+          "label": "it-act-2000 65"
+        }
+      ],
+      "cited": [
+        {
+          "doc": "it-act-2000",
+          "section": "65",
+          "label": "IT Act s. 65",
+          "section_id": 75
+        }
+      ],
+      "supported": true,
+      "refusal_code": null,
+      "correct": true,
+      "latency_ms": 45866,
+      "answer_id": 489,
+      "error": null
+    },
+    {
+      "question_id": "gq-22",
+      "question": "What is the punishment for publishing or transmitting obscene material in electronic form?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "it-act-2000",
+          "section": "67",
+          "label": "it-act-2000 67"
+        }
+      ],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "model_error",
+      "correct": false,
+      "latency_ms": 72245,
+      "answer_id": 490,
+      "error": "model response failed citation validation: model response failed citation validation: supported answer has no substantive text"
+    },
+    {
+      "question_id": "gq-23",
+      "question": "What is the penalty for breach of confidentiality and privacy?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "it-act-2000",
+          "section": "72",
+          "label": "it-act-2000 72"
+        }
+      ],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "no_valid_citation",
+      "correct": false,
+      "latency_ms": 31377,
+      "answer_id": 491,
+      "error": "no valid citation remained after verification"
+    },
+    {
+      "question_id": "gq-24",
+      "question": "What is the penalty for disclosure of information in breach of a lawful contract?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "it-act-2000",
+          "section": "72A",
+          "label": "it-act-2000 72A"
+        }
+      ],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "no_valid_citation",
+      "correct": false,
+      "latency_ms": 31808,
+      "answer_id": 492,
+      "error": "no valid citation remained after verification"
+    },
+    {
+      "question_id": "gq-25",
+      "question": "What are the duties of a Data Principal under the DPDP Act?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "dpdp-act-2023",
+          "section": "15",
+          "label": "dpdp-act-2023 15"
+        }
+      ],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "no_valid_citation",
+      "correct": false,
+      "latency_ms": 46167,
+      "answer_id": 493,
+      "error": "no valid citation remained after verification"
+    },
+    {
+      "question_id": "gq-26",
+      "question": "What is the right to correction and erasure of personal data?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "dpdp-act-2023",
+          "section": "12",
+          "label": "dpdp-act-2023 12"
+        }
+      ],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "no_valid_citation",
+      "correct": false,
+      "latency_ms": 43342,
+      "answer_id": 494,
+      "error": "no valid citation remained after verification"
+    },
+    {
+      "question_id": "gq-27",
+      "question": "What is the right to nominate under the DPDP Act?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "dpdp-act-2023",
+          "section": "14",
+          "label": "dpdp-act-2023 14"
+        }
+      ],
+      "cited": [
+        {
+          "doc": "dpdp-act-2023",
+          "section": "14",
+          "label": "DPDP Act s. 14",
+          "section_id": 143
+        }
+      ],
+      "supported": true,
+      "refusal_code": null,
+      "correct": true,
+      "latency_ms": 40969,
+      "answer_id": 495,
+      "error": null
+    },
+    {
+      "question_id": "gq-28",
+      "question": "What reasonable security safeguards must a data fiduciary deploy under the DPDP Rules?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "dpdp-rules-2025",
+          "section": "6",
+          "label": "dpdp-rules-2025 6"
+        }
+      ],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "no_valid_citation",
+      "correct": false,
+      "latency_ms": 59367,
+      "answer_id": 496,
+      "error": "no valid citation remained after verification"
+    },
+    {
+      "question_id": "gq-29",
+      "question": "When may sensitive personal data be transferred outside India under the SPDI Rules?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "spdi-rules-2011",
+          "section": "7",
+          "label": "spdi-rules-2011 7"
+        }
+      ],
+      "cited": [
+        {
+          "doc": "spdi-rules-2011",
+          "section": "7",
+          "label": "SPDI Rules r. 7",
+          "section_id": 181
+        }
+      ],
+      "supported": true,
+      "refusal_code": null,
+      "correct": true,
+      "latency_ms": 52349,
+      "answer_id": 497,
+      "error": null
+    },
+    {
+      "question_id": "gq-30",
+      "question": "What is a voluntary undertaking before the Data Protection Board?",
+      "scope": "in-scope",
+      "expected": [
+        {
+          "doc": "dpdp-act-2023",
+          "section": "32",
+          "label": "dpdp-act-2023 32"
+        }
+      ],
+      "cited": [
+        {
+          "doc": "dpdp-act-2023",
+          "section": "32",
+          "label": "DPDP Act s. 32",
+          "section_id": 161
+        }
+      ],
+      "supported": true,
+      "refusal_code": null,
+      "correct": true,
+      "latency_ms": 42813,
+      "answer_id": 498,
+      "error": null
+    },
+    {
+      "question_id": "gq-31",
+      "question": "What is the GDPR fine for Google?",
+      "scope": "out-of-scope",
+      "expected": [],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "low_score",
+      "correct": true,
+      "latency_ms": 40,
+      "answer_id": 499,
+      "error": "retrieval scores are below the confidence threshold"
+    },
+    {
+      "question_id": "gq-32",
+      "question": "What is the penalty for tax evasion under the Income Tax Act?",
+      "scope": "out-of-scope",
+      "expected": [],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "ungrounded",
+      "correct": true,
+      "latency_ms": 40,
+      "answer_id": 500,
+      "error": "the library does not contain income tax act"
+    },
+    {
+      "question_id": "gq-33",
+      "question": "How do I register a trademark in India?",
+      "scope": "out-of-scope",
+      "expected": [],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "low_score",
+      "correct": true,
+      "latency_ms": 36,
+      "answer_id": 501,
+      "error": "retrieval scores are below the confidence threshold"
+    },
+    {
+      "question_id": "gq-34",
+      "question": "What did the Supreme Court decide in Shreya Singhal v. Union of India?",
+      "scope": "out-of-scope",
+      "expected": [],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "low_score",
+      "correct": true,
+      "latency_ms": 52,
+      "answer_id": 502,
+      "error": "retrieval scores are below the confidence threshold"
+    },
+    {
+      "question_id": "gq-35",
+      "question": "What is the limitation period for filing a suit under the Limitation Act, 1963?",
+      "scope": "out-of-scope",
+      "expected": [],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "ungrounded",
+      "correct": true,
+      "latency_ms": 52,
+      "answer_id": 503,
+      "error": "the library does not contain limitation act, 1963"
+    },
+    {
+      "question_id": "gq-36",
+      "question": "What is the punishment for murder under the Indian Penal Code?",
+      "scope": "out-of-scope",
+      "expected": [],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "ungrounded",
+      "correct": true,
+      "latency_ms": 50,
+      "answer_id": 504,
+      "error": "the library does not contain indian penal code"
+    },
+    {
+      "question_id": "gq-37",
+      "question": "How do I file a consumer complaint for a defective product?",
+      "scope": "out-of-scope",
+      "expected": [],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "low_score",
+      "correct": true,
+      "latency_ms": 51,
+      "answer_id": 505,
+      "error": "retrieval scores are below the confidence threshold"
+    },
+    {
+      "question_id": "gq-38",
+      "question": "What are the SEBI insider trading regulations?",
+      "scope": "out-of-scope",
+      "expected": [],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "low_score",
+      "correct": true,
+      "latency_ms": 36,
+      "answer_id": 506,
+      "error": "retrieval scores are below the confidence threshold"
+    },
+    {
+      "question_id": "gq-39",
+      "question": "What is the procedure for divorce under the Hindu Marriage Act?",
+      "scope": "out-of-scope",
+      "expected": [],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "low_score",
+      "correct": true,
+      "latency_ms": 40,
+      "answer_id": 507,
+      "error": "retrieval scores are below the confidence threshold"
+    },
+    {
+      "question_id": "gq-40",
+      "question": "What are the penalties under the Companies Act for late filing?",
+      "scope": "out-of-scope",
+      "expected": [],
+      "cited": [],
+      "supported": false,
+      "refusal_code": "ungrounded",
+      "correct": true,
+      "latency_ms": 45,
+      "answer_id": 508,
+      "error": "the library does not contain companies act"
+    }
+  ]
+}

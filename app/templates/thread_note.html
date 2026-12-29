@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ thread.title }} · Research note</title>
+  <style>
+    @page { size: A4; margin: 18mm 16mm; }
+    html, body { background: #ffffff; color: #000000; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 11pt;
+      line-height: 1.55;
+      margin: 0 auto;
+      max-width: 190mm;
+      padding: 12mm 0;
+    }
+    h1, h2, h3 { font-weight: 700; line-height: 1.25; }
+    h1 { font-size: 20pt; margin: 0 0 .2em; }
+    h2 { font-size: 13pt; margin: 1.4em 0 .4em; border-bottom: 1px solid #000; padding-bottom: .2em; }
+    h3 { font-size: 11.5pt; margin: 1.1em 0 .25em; }
+    p { margin: 0 0 .6em; }
+    a { color: #000000; text-decoration: none; }
+    .matter { font-size: 10pt; margin-bottom: 1.4em; }
+    .matter span { margin-right: 1.4em; }
+    .question { font-weight: 700; margin-top: 1em; }
+    .answer { margin: .2em 0 .5em; }
+    .citations { font-size: 9.5pt; margin: 0 0 .8em; }
+    .citations span { margin-right: .9em; }
+    .refusal { font-style: italic; }
+    .qa, .provision, .pin, .citation-card, .citation-line {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .pin { margin: 0 0 .7em; }
+    .pin-note { font-size: 9.5pt; font-style: italic; }
+    .provision {
+      border-top: 1px solid #000000;
+      margin-top: 1em;
+      padding-top: .6em;
+    }
+    .provision-label { font-weight: 700; }
+    .provision-heading { font-style: italic; margin: .1em 0 .35em; }
+    .provision-text p { margin: 0 0 .45em; }
+    .empty { font-style: italic; }
+    footer {
+      border-top: 1px solid #000000;
+      font-size: 9pt;
+      margin-top: 2em;
+      padding-top: .6em;
+    }
+    .screen-tools {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9pt;
+      margin-bottom: 1.2em;
+    }
+    @media print {
+      body { padding: 0; max-width: none; }
+      .screen-tools { display: none; }
+    }
+    @media screen {
+      body { max-width: 46rem; padding: 2rem 1.5rem; }
+      .screen-tools { border-bottom: 1px solid #000000; padding-bottom: .8em; }
+    }
+  </style>
+</head>
+<body>
+  <p class="screen-tools"><a href="/threads/{{ thread.id }}">Back to the thread</a> · Use your browser's Print command for a clean copy.</p>
+
+  <h1>{{ thread.title }}</h1>
+  <div class="matter">
+    {% if thread.reference %}<span>Matter: {{ thread.reference }}</span>{% endif %}
+    <span>Prepared: {{ prepared_on }}</span>
+    <span>Thread {{ thread.id }}</span>
+  </div>
+
+  {% if thread.notes %}
+  <h2>Research notes</h2>
+  <div>{{ thread.notes|legal_paragraphs }}</div>
+  {% endif %}
+
+  <h2>Questions and answers</h2>
+  {% for message in messages %}
+  <div class="qa">
+    {% if message.role == "user" %}
+    <p class="question">{{ message.content }}</p>
+    {% else %}
+      {% if message.answer_id and message.supported is not none and not message.supported %}
+      <p class="answer refusal">{{ refusal_message }}</p>
+      {% else %}
+      <div class="answer">{{ (message.answer or message.content)|legal_paragraphs }}</div>
+      {% endif %}
+      {% if message.citations %}
+      <p class="citations">
+        {% for citation in message.citations %}
+        <span>{{ citation.label }}</span>
+        {% endfor %}
+      </p>
+      {% endif %}
+    {% endif %}
+  </div>
+  {% else %}
+  <p class="empty">No questions have been saved to this thread.</p>
+  {% endfor %}
+
+  {% if pins %}
+  <h2>Pinned provisions</h2>
+  {% for pin in pins %}
+  <div class="pin">
+    {% if pin.missing %}
+    <p>{{ pin.label }} — no longer present in the library.</p>
+    {% else %}
+    <p><span class="provision-label">{{ pin.label }}</span> — {{ pin.section.heading }}</p>
+    {% endif %}
+    {% if pin.note %}<p class="pin-note">Note: {{ pin.note }}</p>{% endif %}
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  <h2>Provisions</h2>
+  {% for provision in provisions %}
+  <article class="provision">
+    <p class="provision-label">{{ loop.index }}. {{ provision.label }}</p>
+    {% if provision.section.heading %}
+    <p class="provision-heading">{{ provision.section.heading }}</p>
+    {% endif %}
+    {% if provision.section.body %}
+    <div class="provision-text">{{ provision.section.body|legal_paragraphs }}</div>
+    {% else %}
+    <p class="empty">The text of this provision is omitted in the indexed consolidation.</p>
+    {% endif %}
+  </article>
+  {% else %}
+  <p class="empty">No provisions have been cited or pinned in this thread.</p>
+  {% endfor %}
+
+  <footer>
+    Research aid only; not legal advice. Prepared from the bare Acts in the
+    library on {{ prepared_on }}.
+  </footer>
+</body>
+</html>

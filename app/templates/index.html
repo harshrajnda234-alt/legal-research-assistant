@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% block title %}Ask the bare Acts{% endblock %}
+
+{% macro hit_card(hit) -%}
+<a class="provision" href="/section/{{ hit.section.id }}">
+  <span class="provision-label">{{ hit.section.label }}</span>
+  <span class="provision-title">{{ hit.section.heading or hit.section.number }}</span>
+  <span class="score">retrieval score {{ "%.2f"|format(hit.score) }} · embedding similarity {{ "%.2f"|format(hit.similarity) }}</span>
+  <span class="excerpt">{{ (hit.section.body or "")[:220] }}{% if (hit.section.body or "")|length > 220 %}…{% endif %}</span>
+</a>
+{%- endmacro %}
+
+{% block content %}
+{% if form_error %}
+<div class="notice error" role="alert">{{ form_error|safe }}</div>
+{% endif %}
+{% if setup_message %}
+<div class="notice" role="status">{{ setup_message|safe }}</div>
+{% endif %}
+
+{% if result %}
+<section class="frost">
+  <p class="eyebrow animate-in">IT Act 2000 · DPDP Act 2023 · SPDI Rules 2011 · DPDP Rules 2025</p>
+  <h1 class="headline animate-in" style="text-align: center;">Ask the <em class="headline-accent">bare</em> Acts.</h1>
+</section>
+
+<section class="result frost">
+  {% if result.supported %}
+    <div class="answer-head">
+      <span class="badge">Grounded answer</span>
+      <span class="meta">{{ result.citations|length }} cited source{% if result.citations|length != 1 %}s{% endif %} · {{ result.latency_ms }} ms</span>
+    </div>
+    <div class="answer-text">{{ rendered_answer|safe }}</div>
+
+    <h2>Sources</h2>
+    <div class="sources">
+      {% for section in result.citations %}
+      <div>
+        <a class="provision" href="/section/{{ section.id }}">
+          <span class="provision-label">{{ section.label }}</span>
+          <span class="provision-title">{{ section.heading or section.number }}</span>
+        </a>
+        {% if threads %}
+        <details class="pin-details">
+          <summary>Pin {{ section.label }} to a thread</summary>
+          <form method="post" action="/pin">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="section_id" value="{{ section.id }}">
+            <input type="hidden" name="return_to" value="/">
+            <div class="field">
+              <select name="thread_id" required aria-label="Thread">
+                {% for thread in threads %}
+                <option value="{{ thread.id }}">{{ thread.title }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="field">
+              <input name="note" type="text" aria-label="Pin note">
+            </div>
+            <button type="submit">Pin</button>
+          </form>
+        </details>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="answer-head">
+      <span class="badge muted">Refused · {{ result.refusal_code }}</span>
+      <span class="meta">{{ result.latency_ms }} ms</span>
+    </div>
+    <p class="refusal">{{ refusal_message }}</p>
+    {% if result.refusal_reason or result.error %}
+    <p class="small reason">{{ result.refusal_reason or result.error }}</p>
+    {% endif %}
+    <p class="small">
+      No retrieved provision passed the confidence and citation checks.
+      The closest items are shown for orientation only; they do not answer the question.
+    </p>
+    {% if result.closest %}
+    <h2>Closest provisions</h2>
+    <div class="closest">
+      {% for hit in result.closest %}{{ hit_card(hit) }}{% endfor %}
+    </div>
+    {% endif %}
+  {% endif %}
+
+  {% if result.answer_id %}
+  <section class="save-panel">
+    <h2>Save this answer to a thread</h2>
+    <form method="post" action="/answers/{{ result.answer_id }}/save">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="pin-row">
+        <div class="field">
+          <label for="save-thread">Thread</label>
+          <select id="save-thread" name="thread_id" required>
+            <option value="new">New thread…</option>
+            {% for thread in threads %}
+            <option value="{{ thread.id }}">{{ thread.title }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field grow">
+          <label for="save-title">New thread title</label>
+          <input id="save-title" name="new_title" type="text">
+        </div>
+        <div class="field grow">
+          <label for="save-reference">Reference (optional)</label>
+          <input id="save-reference" name="new_reference" type="text">
+        </div>
+        <button type="submit">Save answer</button>
+      </div>
+    </form>
+  </section>
+  {% endif %}
+
+  {% if result.retrieved %}
+  <details class="retrieval">
+    <summary>Retrieval detail (top {{ result.retrieved|length }})</summary>
+    <table>
+      <thead>
+        <tr><th>Provision</th><th>RRF score</th><th>Cosine</th><th>BM25 rank</th><th>Vector rank</th></tr>
+      </thead>
+      <tbody>
+        {% for hit in result.retrieved %}
+        <tr>
+          <td><a href="/section/{{ hit.section.id }}">{{ hit.section.label }}</a></td>
+          <td>{{ "%.2f"|format(hit.score) }}</td>
+          <td>{{ "%.2f"|format(hit.similarity) }}</td>
+          <td>{% if hit.bm25_rank is not none %}{{ hit.bm25_rank }}{% else %}—{% endif %}</td>
+          <td>{% if hit.embedding_rank is not none %}{{ hit.embedding_rank }}{% else %}—{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </details>
+  {% endif %}
+</section>
+{% else %}
+<section class="frost">
+  <p class="eyebrow animate-in">IT Act 2000 · DPDP Act 2023 · SPDI Rules 2011 · DPDP Rules 2025</p>
+  <h1 class="headline animate-in" style="text-align: center;">Ask the <em class="headline-accent">bare</em> Acts.</h1>
+  <p class="lede animate-in" style="text-align: center;">
+    Answers come only from the four texts in this library. Every statement
+    carries a linked section reference. If the library does not contain the
+    provision, the assistant refuses instead of guessing.
+  </p>
+</section>
+
+<form class="ask frost" method="post" action="/ask">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label for="question">Your question</label>
+  <textarea id="question" name="question" rows="3" required>{{ question }}</textarea>
+  <p class="hint">e.g. What must a data fiduciary do on a personal data breach?</p>
+
+  <div class="field" style="margin-top: 1rem;">
+    <label for="ask-thread">Save to thread</label>
+    <select id="ask-thread" name="thread_id">
+      <option value="">Do not save</option>
+      {% for thread in threads %}
+      <option value="{{ thread.id }}">{{ thread.title }}</option>
+      {% endfor %}
+      <option value="new">New thread…</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <div class="field">
+      <label for="ask-title">New thread title</label>
+      <input id="ask-title" name="new_title" type="text">
+    </div>
+    <div class="field">
+      <label for="ask-reference">Client / matter reference (optional)</label>
+      <input id="ask-reference" name="new_reference" type="text">
+    </div>
+  </div>
+
+  <div class="form-row">
+    <button type="submit">Search the library</button>
+    <span class="hint">The answer is generated locally from retrieved sections only.</span>
+  </div>
+</form>
+
+<div class="examples frost">
+  <h2>What this library covers</h2>
+  <ul>
+    <li>Obligations of data fiduciaries and breach intimation under the DPDP Act and DPDP Rules.</li>
+    <li>Offences, penalties, and compensation under the IT Act, including the SPDI Rules.</li>
+    <li>Only the notified text of the four indexed documents — no commentary or case law.</li>
+  </ul>
+</div>
+{% endif %}
+
+{% if result %}
+<script>
+  if (window.legalFabric) {
+    window.legalFabric.setMode('result');
+  }
+</script>
+{% endif %}
+{% endblock %}

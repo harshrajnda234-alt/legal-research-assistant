@@ -1,0 +1,40 @@
+documents:
+  - slug: it-act-2000
+    title: The Information Technology Act, 2000
+    short_name: IT Act
+    type: act
+    year: 2000
+    pdf: corpus/raw/IT_Act_2000.pdf
+    pages: [7, 43]
+    source_url: null
+    source_note: "India Code consolidation supplied by the project owner as A2000-21.pdf"
+
+  - slug: dpdp-act-2023
+    title: The Digital Personal Data Protection Act, 2023
+    short_name: DPDP Act
+    type: act
+    year: 2023
+    pdf: corpus/raw/DPDP_Act_2023.pdf
+    pages: [5, 24]
+    source_url: null
+    source_note: "India Code consolidation supplied by the project owner as a2023-22.pdf"
+
+  - slug: spdi-rules-2011
+    title: The Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011
+    short_name: SPDI Rules
+    type: rules
+    year: 2011
+    pdf: corpus/raw/SPDI_Rules_2011.pdf
+    pages: [1, 5]
+    source_url: https://prsindia.org/files/bills_acts/bills_parliament/2011/IT_Rules_2011.pdf
+    source_note: "PRS India compilation of the notified rules"
+
+  - slug: dpdp-rules-2025
+    title: The Digital Personal Data Protection Rules, 2025
+    short_name: DPDP Rules
+    type: rules
+    year: 2025
+    pdf: corpus/raw/DPDP_Rules_2025.pdf
+    pages: [24, 41]
+    source_url: https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+    source_note: "MeitY Gazette notification, English text"

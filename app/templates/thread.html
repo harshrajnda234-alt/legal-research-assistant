@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}{{ thread.title }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb frost"><a href="/threads">Threads</a> / {{ thread.title }}</nav>
+
+<section class="frost">
+  <p class="eyebrow">Research thread</p>
+  <h1>{{ thread.title }}</h1>
+  <p class="small">
+    {% if thread.reference %}Matter {{ thread.reference }} · {% endif %}
+    Created {{ thread.created_at }} · Updated {{ thread.updated_at }} ·
+    {{ current_user.username }}
+  </p>
+  <p>
+    <a class="button" href="/threads/{{ thread.id }}/note">Printable research note</a>
+    <a href="/threads">All threads</a>
+  </p>
+</section>
+
+{% if form_error %}
+<div class="notice error" role="alert">{{ form_error }}</div>
+{% endif %}
+
+<div class="thread-layout">
+  <div class="thread-main">
+    {% for message in messages %}
+      {% if message.role == "user" %}
+      <section class="thread-question">
+        <h2>Question</h2>
+        <p>{{ message.content }}</p>
+      </section>
+      {% else %}
+      <article class="thread-answer">
+        <h2>Stored answer</h2>
+        {% if message.answer_id and message.supported is not none %}
+          {% if message.supported %}
+          <div class="answer-body">{{ message.answer|legal_paragraphs }}</div>
+          <p class="meta">
+            {{ message.latency_ms }} ms{% if message.model %} · {{ message.model }}{% endif %}
+          </p>
+          {% if message.citations %}
+          <div class="citation-list">
+            {% for citation in message.citations %}
+              {% if citation.missing %}
+              <div class="citation-card notice error">
+                Saved citation {{ citation.label }} no longer resolves to a section
+                in the library.
+              </div>
+              {% else %}
+              {% set key = citation.section.short_name ~ "|" ~ citation.section.number %}
+              <div class="citation-card">
+                <a href="/section/{{ citation.section.id }}">{{ citation.label }}</a>
+                <div class="small">{{ citation.section.heading }}</div>
+                {% if key in pinned %}
+                <span class="badge">Pinned</span>
+                {% else %}
+                <details class="pin-details">
+                  <summary>Pin to this thread</summary>
+                  <form method="post" action="/threads/{{ thread.id }}/pin">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="hidden" name="section_id" value="{{ citation.section.id }}">
+                    <div class="field">
+                      <label for="pin-note-{{ loop.index }}">Note (optional)</label>
+                      <input id="pin-note-{{ loop.index }}" name="note" type="text">
+                    </div>
+                    <button type="submit">Pin</button>
+                  </form>
+                </details>
+                {% endif %}
+              </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+          {% else %}
+          <p class="refusal">The library does not contain a provision that answers this</p>
+          <p class="small">
+            Not answered{% if message.refusal_reason %} · {{ message.refusal_reason }}{% endif %}
+            {% if message.latency_ms %} · {{ message.latency_ms }} ms{% endif %}
+          </p>
+          {% endif %}
+        {% else %}
+        <div class="answer-body">{{ message.content|legal_paragraphs }}</div>
+        {% endif %}
+      </article>
+      {% endif %}
+    {% else %}
+    <p class="notice">
+      No saved answers yet. Ask a question from the <a href="/">Ask page</a>
+      and choose this thread under “Save to thread”.
+    </p>
+    {% endfor %}
+
+    <form class="ask" method="post" action="/threads/{{ thread.id }}/notes">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="field">
+        <label for="notes">Research notes</label>
+        <textarea id="notes" name="notes" rows="5">{{ thread.notes }}</textarea>
+      </div>
+      <button type="submit">Save notes</button>
+    </form>
+  </div>
+
+  <aside class="thread-side">
+    <h2>Pinned provisions</h2>
+    {% for pin in pins %}
+    <div class="pin-card">
+      {% if pin.missing %}
+      <p class="notice error">
+        Pinned provision no longer exists: {{ pin.label }}.
+      </p>
+      {% else %}
+      <a href="/section/{{ pin.section.id }}">{{ pin.label }}</a>
+      <p class="small">{{ pin.section.heading }}</p>
+      {% endif %}
+      {% if pin.note %}<p class="note">{{ pin.note }}</p>{% endif %}
+      <form method="post" action="/threads/{{ thread.id }}/unpin/{{ pin.id }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="link-button">Remove</button>
+      </form>
+    </div>
+    {% else %}
+    <p class="small">No pinned provisions. Use “Pin” on a citation or a section page.</p>
+    {% endfor %}
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ document.short_name }} · Library{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb frost">
+  <a href="/library">Library</a> / {{ document.short_name }}
+</nav>
+
+<section class="frost">
+  <p class="eyebrow">{{ document.year }} · {{ document.doc_type|capitalize }}</p>
+  <h1>{{ document.title }}</h1>
+  <p class="lede">
+    {{ document.section_count }} sections/rules
+    {% if document.schedule_count %}and {{ document.schedule_count }} schedules{% endif %},
+    in source order. Open a chapter to see its provisions.
+  </p>
+
+  <form class="jump-form" method="get" action="/library/{{ document.slug }}/jump">
+    <div class="field">
+      <label for="number">Jump to section</label>
+      <input id="number" name="number" type="text" value="{{ jump_number }}" required>
+    </div>
+    <button type="submit">Open</button>
+    <span class="hint">A subsection such as 8(6) opens its parent section 8.</span>
+  </form>
+  {% if jump_error %}
+  <div class="notice error" role="alert">{{ jump_error }}</div>
+  {% endif %}
+  <p class="small"><a href="/library?doc={{ document.slug }}">Search inside {{ document.short_name }}</a></p>
+</section>
+
+{% for group in groups %}
+<details class="chapter-tree" {% if loop.first %}open{% endif %}>
+  <summary>
+    <span>{{ group.name }}</span>
+    <span class="small">{{ group.entries|length }} item{% if group.entries|length != 1 %}s{% endif %}</span>
+  </summary>
+  <ul class="chapter-list">
+    {% for entry in group.entries %}
+    <li>
+      <a href="/section/{{ entry.id }}">
+        <span class="secnum">{{ entry.number }}</span>
+        <span>{{ entry.heading or entry.kind|capitalize }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</details>
+{% endfor %}
+{% endblock %}

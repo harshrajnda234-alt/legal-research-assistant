@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}{{ kind_label }} · {{ section.short_name }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb frost"><a href="/library">Library</a> / <a href="/library/{{ section.document_slug }}">{{ section.short_name }}</a></nav>
+
+<article class="section-page frost">
+  <p class="eyebrow">{{ section.document_title }}</p>
+  <h1><span class="secnum">{{ kind_label }}</span> {{ section.heading }}</h1>
+  {% if section.parent %}<p class="parent">{{ section.parent }}</p>{% endif %}
+
+  <div class="section-actions">
+    <code class="citation-chip" id="citation-label">{{ citation }}</code>
+    <button type="button" id="copy-citation">Copy citation</button>
+  </div>
+
+  {% if section.body %}
+  <div class="legal-text">{{ section.body|legal_paragraphs }}</div>
+  {% else %}
+  <p class="empty">The text of this provision is omitted in the indexed consolidation.</p>
+  {% endif %}
+
+  <nav class="section-nav" aria-label="Previous and next section">
+    {% if previous %}
+    <a href="/section/{{ previous.id }}">← {{ previous.number }} {{ previous.heading }}</a>
+    {% else %}<span></span>{% endif %}
+    {% if next %}
+    <a href="/section/{{ next.id }}">{{ next.number }} {{ next.heading }} →</a>
+    {% endif %}
+  </nav>
+
+  <section class="pin-panel">
+    <h2>Pin to thread</h2>
+    {% if threads %}
+    <form method="post" action="/pin">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="section_id" value="{{ section.id }}">
+      <input type="hidden" name="return_to" value="/section/{{ section.id }}">
+      <div class="pin-row">
+        <div class="field">
+          <label for="thread-id">Thread</label>
+          <select id="thread-id" name="thread_id" required>
+            {% for thread in threads %}
+            <option value="{{ thread.id }}">{{ thread.title }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field grow">
+          <label for="pin-note">Note (optional)</label>
+          <input id="pin-note" name="note" type="text">
+        </div>
+        <button type="submit">Pin</button>
+      </div>
+    </form>
+    {% else %}
+    <p class="small">
+      No research threads yet. <a href="/threads">Create a thread</a> to pin this
+      provision.
+    </p>
+    {% endif %}
+  </section>
+
+  <footer class="provenance">
+    {% if section.source_url %}
+    <p>Source: <a href="{{ section.source_url }}" target="_blank" rel="noopener">official text</a></p>
+    {% endif %}
+    {% if section.source_note %}<p>{{ section.source_note }}</p>{% endif %}
+    <p>Text extracted from the registered PDF; consult the official Gazette for authoritative wording.</p>
+  </footer>
+</article>
+
+<script>
+  (function () {
+    var button = document.getElementById('copy-citation');
+    var label = document.getElementById('citation-label');
+    if (!button || !label) return;
+    button.addEventListener('click', function () {
+      var text = label.textContent.trim();
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+      navigator.clipboard.writeText(text).then(function () {
+        var original = button.textContent;
+        button.textContent = 'Copied';
+        window.setTimeout(function () { button.textContent = original; }, 1200);
+      });
+    });
+  }());
+</script>
+{% endblock %}

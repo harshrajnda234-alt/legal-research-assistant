@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Usage{% endblock %}
+
+{% block content %}
+<section class="frost">
+  <p class="eyebrow">Operations</p>
+  <h1>Usage</h1>
+  <p class="lede">
+    One row per question, including refusals and model errors. The full question
+    text stays in the stored answer; this table records only its length.
+  </p>
+  <div class="stats">
+    <div><strong>{{ totals.asks }}</strong> questions</div>
+    <div><strong>{{ totals.answered }}</strong> answered</div>
+    <div><strong>{{ totals.refused }}</strong> refused</div>
+    <div><strong>{{ totals.average_latency if totals.average_latency is not none else "—" }}</strong> average ms</div>
+  </div>
+  <p class="small">
+    Refusal rate: {{ totals.refusal_rate if totals.refusal_rate is not none else "—" }}
+    · showing the most recent {{ rows|length }} rows.
+  </p>
+</section>
+
+<section class="frost">
+  <h2>Recent questions</h2>
+  <div style="overflow-x: auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>User</th>
+          <th>Question length</th>
+          <th>Outcome</th>
+          <th>Reason code</th>
+          <th>Latency</th>
+          <th>Model</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td>{{ row.created_at }}</td>
+          <td>{{ row.username or "deleted user" }}</td>
+          <td>{{ row.question_length if row.question_length is not none else "—" }}</td>
+          <td>
+            {% if row.supported is none %}—{% elif row.supported %}Answered{% else %}Refused{% endif %}
+          </td>
+          <td>
+            {% if row.refusal_code %}{{ row.refusal_code }}
+            {% elif row.supported == 0 %}legacy: {{ row.refusal_reason or "unknown" }}
+            {% else %}—{% endif %}
+          </td>
+          <td>{% if row.latency_ms is not none %}{{ row.latency_ms }} ms{% else %}—{% endif %}</td>
+          <td>{{ row.model or "—" }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7">No questions yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
